@@ -1,0 +1,267 @@
+/* ============================================================
+   Birthday Surprise – Vintage Elegant Theme
+   ============================================================ */
+
+/* stylelint-disable at-rule-no-unknown */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* stylelint-enable at-rule-no-unknown */
+
+/* ── CSS Variables ──────────────────────────────────────── */
+:root {
+  --cream:       #f5efe6;
+  --parchment:   #ede0cc;
+  --sepia:       #c9a96e;
+  --sepia-dark:  #8b6914;
+  --brown:       #5c3d1e;
+  --espresso:    #2c1810;
+  --rose:        #c17b6f;
+  --sage:        #7a8c6e;
+  --gold:        #d4a853;
+  --gold-light:  #f0d080;
+
+  --font-display: 'Wild Love', Georgia, serif;
+  --font-body:    'Rapunled', Georgia, serif;
+  --font-script:  'Angkor', cursive;
+}
+
+/* ── Base ───────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cream);
+  color: var(--espresso);
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+/* ── Typography ─────────────────────────────────────────── */
+.font-display  { font-family: var(--font-display); }
+.font-body     { font-family: var(--font-body); }
+.font-script   { font-family: var(--font-script); }
+
+/* ── Vintage Paper Texture Background ───────────────────── */
+.paper-texture {
+  background-color: var(--cream);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* ── Ornamental Divider ─────────────────────────────────── */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--sepia);
+}
+.ornament::before,
+.ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--sepia), transparent);
+}
+
+/* ── Vintage Frame Card ─────────────────────────────────── */
+.vintage-card {
+  background: var(--parchment);
+  border: 1px solid var(--sepia);
+  box-shadow:
+    inset 0 0 0 4px var(--parchment),
+    inset 0 0 0 5px var(--sepia),
+    0 8px 32px rgba(44, 24, 16, 0.15);
+  position: relative;
+}
+.vintage-card::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(201, 169, 110, 0.4);
+  pointer-events: none;
+}
+
+/* ── Gold Button ────────────────────────────────────────── */
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--sepia-dark));
+  color: var(--espresso);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  border: none;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.2s;
+}
+.btn-gold:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+/* ── Section Heading ────────────────────────────────────── */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-style: italic;
+  color: var(--brown);
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+
+/* ── Page Transitions ───────────────────────────────────── */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+/* ── Fade-in on scroll (add .reveal class via JS) ───────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Floating Particles (petals) ────────────────────────── */
+@keyframes floatPetal {
+  0%   { transform: translateY(0) rotate(0deg);   opacity: 0.8; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+.petal {
+  position: fixed;
+  pointer-events: none;
+  animation: floatPetal linear infinite;
+  font-size: 1.2rem;
+  z-index: 0;
+}
+
+/* ── Countdown digits ───────────────────────────────────── */
+.countdown-digit {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: var(--sepia-dark);
+  line-height: 1;
+}
+.countdown-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brown);
+  opacity: 0.7;
+}
+
+/* ── Wish Card ──────────────────────────────────────────── */
+.wish-card {
+  background: white;
+  border-left: 3px solid var(--sepia);
+  font-family: var(--font-body);
+  position: relative;
+  transition: transform 0.2s;
+}
+.wish-card:hover {
+  transform: translateX(4px);
+}
+.wish-card::after {
+  content: '"';
+  position: absolute;
+  top: -0.5rem;
+  right: 1rem;
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: var(--sepia);
+  opacity: 0.15;
+  line-height: 1;
+}
+
+/* ── Gallery ────────────────────────────────────────────── */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(44,24,16,0.12);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.gallery-item:hover {
+  transform: scale(1.03) rotate(0.5deg);
+  box-shadow: 0 12px 32px rgba(44,24,16,0.2);
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(20%) contrast(1.05);
+  transition: filter 0.3s;
+}
+.gallery-item:hover img {
+  filter: sepia(5%) contrast(1.08);
+}
+
+/* ── Music Player ───────────────────────────────────────── */
+.music-track {
+  cursor: pointer;
+  transition: background 0.2s;
+  border-bottom: 1px solid rgba(201,169,110,0.2);
+}
+.music-track:hover,
+.music-track.active {
+  background: rgba(201,169,110,0.12);
+}
+.music-track.active {
+  border-left: 3px solid var(--sepia);
+}
+
+/* ── Nav ────────────────────────────────────────────────── */
+.nav-link {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--brown);
+  transition: color 0.2s;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--sepia-dark);
+}
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--sepia); border-radius: 3px; }
+
+/* ── Input ──────────────────────────────────────────────── */
+.vintage-input {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid var(--sepia);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--espresso);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.vintage-input:focus {
+  border-color: var(--sepia-dark);
+  box-shadow: 0 0 0 3px rgba(201,169,110,0.2);
+}
+.vintage-input::placeholder {
+  color: rgba(92,61,30,0.4);
+  font-style: italic;
+}
